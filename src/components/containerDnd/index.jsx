@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 
 //System
-import { ThemedComponent, wrapWidgets, clone } from '@intenda/opus-ui';
+import { renderWgts, wrapWidgets, clone } from '@intenda/opus-ui';
 
 //Styles
 import './styles.css';
@@ -37,7 +37,7 @@ const injectPlaceholderIntoWgts = (
 	result.splice(
 		insertIndex,
 		0,
-		<ThemedComponent key={dropPlaceholderId} mda={clonedDropPlaceholderMda} />
+		...renderWgts(clonedDropPlaceholderMda)
 	);
 };
 
